@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import MapKit
 
 struct ContentView: View {
     let predators = Predators()
@@ -29,7 +30,13 @@ struct ContentView: View {
         NavigationStack{
             List(filterDinos){ predator in
                 NavigationLink{
-                    PredatorDetail(predator: predator)
+                    //this is the same info set in the #Preview
+                    PredatorDetail(predator: predator, position: .camera(
+                        MapCamera(
+                            centerCoordinate: predator.location,
+                            distance: 30000
+                        )))
+                    //Distance es para indicar que tan alto quiero que se vea el mapa, se coloca en ft.
                 } label:{ // it's a btn for the navigation stack
                     HStack{
                         //dino img
